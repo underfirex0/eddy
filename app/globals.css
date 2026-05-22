@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-font-smoothing: antialiased; }
+
+:root {
+  --bg-base: #05070D; --bg-1: #080B14; --bg-2: #0C1020; --bg-3: #111829; --bg-4: #162034; --bg-5: #1C2840;
+  --border: rgba(255,255,255,0.06); --border-2: rgba(255,255,255,0.10); --border-3: rgba(255,255,255,0.16);
+  --text-0: #EDF0F7; --text-1: #A4AABE; --text-2: #667095; --text-3: #3A4468;
+  --accent: #4F7EFF; --accent-2: #7BA3FF; --accent-glow: rgba(79,126,255,0.12);
+  --teal: #00D4AA; --teal-dim: rgba(0,212,170,0.15);
+  --amber: #F5A623; --amber-dim: rgba(245,166,35,0.15);
+  --coral: #FF6B6B; --coral-dim: rgba(255,107,107,0.15);
+  --purple: #9B6DFF; --purple-dim: rgba(155,109,255,0.15);
+  --green: #3ECF8E; --green-dim: rgba(62,207,142,0.12);
+  --crimson: #FF4567; --crimson-dim: rgba(255,69,103,0.15);
+  --shadow: 0 1px 3px rgba(0,0,0,0.4), 0 4px 16px rgba(0,0,0,0.2);
+  --shadow-lg: 0 4px 24px rgba(0,0,0,0.5), 0 1px 3px rgba(0,0,0,0.3);
+  --font-syne: 'Syne', system-ui, sans-serif;
+  --font-mono: 'DM Mono', 'Courier New', monospace;
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+}
+
+.light {
+  --bg-base: #F4F6FB; --bg-1: #FFFFFF; --bg-2: #F8FAFD; --bg-3: #F0F3FA; --bg-4: #E8EDF8; --bg-5: #DDE4F2;
+  --border: rgba(0,0,0,0.07); --border-2: rgba(0,0,0,0.11); --border-3: rgba(0,0,0,0.18);
+  --text-0: #0E1628; --text-1: #3A4668; --text-2: #6675A0; --text-3: #9AA5C4;
+  --accent: #3A6EFF; --accent-2: #2258E8; --accent-glow: rgba(58,110,255,0.08);
+  --teal: #009E80; --teal-dim: rgba(0,158,128,0.10);
+  --amber: #D4880A; --amber-dim: rgba(212,136,10,0.10);
+  --coral: #E0484A; --coral-dim: rgba(224,72,74,0.10);
+  --purple: #7040E8; --purple-dim: rgba(112,64,232,0.10);
+  --green: #2BA96A; --green-dim: rgba(43,169,106,0.10);
+  --crimson: #D42050; --crimson-dim: rgba(212,32,80,0.10);
+  --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 4px 16px rgba(0,0,0,0.06);
+  --shadow-lg: 0 4px 24px rgba(0,0,0,0.12), 0 1px 3px rgba(0,0,0,0.08);
+}
+
+body {
+  background: var(--bg-base);
+  color: var(--text-0);
+  font-family: var(--font-sans);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+::-webkit-scrollbar { width: 3px; height: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--bg-5); border-radius: 99px; }
+
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+@keyframes pageIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+@keyframes slideIn { from{opacity:0;transform:translateX(10px)} to{opacity:1;transform:translateX(0)} }
+@keyframes orbPulse { 0%,100%{box-shadow:0 0 0 0 rgba(79,126,255,0.3)} 50%{box-shadow:0 0 0 8px transparent} }
+@keyframes flowDash { to{stroke-dashoffset:-26} }
+@keyframes shimmer { from{opacity:0.5} to{opacity:1} }
+
+.page-in { animation: pageIn 0.22s ease forwards; }
+.slide-in { animation: slideIn 0.3s ease; }
+.pulse { animation: pulse 2s infinite; }
+.orb-pulse { animation: orbPulse 3s infinite; }
